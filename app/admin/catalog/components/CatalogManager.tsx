@@ -3,13 +3,14 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { CatalogItem } from "@/lib/types";
-import { addItem, updateItem, toggleActive, deleteItem, type ItemInput } from "../actions";
+import { addItem, updateItem, toggleActive, deleteItem, uploadCatalogImage, type ItemInput } from "../actions";
 
 const EMOJI_SUGGESTIONS = ["🎁", "🛵", "🔊", "🔋", "🥟", "🧇", "🧹", "🛏️", "🍟", "☕", "⌚", "🎧", "🍱", "👕", "📚", "🎮", "🌱", "💄", "🧴", "🥤"];
 
 const EMPTY: ItemInput = {
   name: "",
   icon: "🎁",
+  image_url: null,
   points: 100,
   peso_value: 500,
   source_url: "",
@@ -24,6 +25,27 @@ export default function CatalogManager({ items }: { items: CatalogItem[] }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ItemInput>(EMPTY);
   const [error, setError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+
+  async function handleImagePick(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError(null);
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("image", file);
+      const res = await uploadCatalogImage(fd);
+      if ("error" in res) {
+        setError(res.error);
+      } else {
+        setForm((f) => ({ ...f, image_url: res.url }));
+      }
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  }
 
   function openAdd() {
     setEditingId(null);
@@ -37,6 +59,7 @@ export default function CatalogManager({ items }: { items: CatalogItem[] }) {
     setForm({
       name: item.name,
       icon: item.icon,
+      image_url: item.image_url,
       points: item.points,
       peso_value: item.peso_value,
       source_url: item.source_url || "",
@@ -126,7 +149,16 @@ export default function CatalogManager({ items }: { items: CatalogItem[] }) {
               items.map((item, i) => (
                 <tr key={item.id} className={`hover:bg-ink/[0.03] ${i > 0 ? "border-t border-line" : ""} ${!item.is_active ? "opacity-50" : ""}`}>
                   <Td>
-                    <span className="text-2xl mr-2 align-middle">{item.icon}</span>
+                    {item.image_url ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={item.image_url}
+                        alt=""
+                        className="w-9 h-9 mr-2 rounded-md border border-line object-cover align-middle inline-block"
+                      />
+                    ) : (
+                      <span className="text-2xl mr-2 align-middle">{item.icon}</span>
+                    )}
                     <span className="font-medium">{item.name}</span>
                     {item.source_url && (
                       <a
@@ -200,8 +232,50 @@ export default function CatalogManager({ items }: { items: CatalogItem[] }) {
                 />
               </div>
 
+              {/* Product photo — takes precedence over the emoji */}
               <div>
-                <label className="label">Icon (emoji)</label>
+                <label className="label">Product photo</label>
+                <div className="flex gap-3 items-start">
+                  <div className="w-24 h-24 shrink-0 rounded-y2k border-[1.5px] border-graphite bg-cream overflow-hidden flex items-center justify-center">
+                    {form.image_url ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={form.image_url} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-4xl">{form.icon || "🎁"}</span>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={handleImagePick}
+                      disabled={uploading || pending}
+                      className="block w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-[1.5px] file:border-graphite file:bg-paper file:text-graphite file:text-xs file:font-bold file:cursor-pointer"
+                    />
+                    <p className="text-[11px] text-ink-soft mt-1.5 leading-relaxed">
+                      PNG, JPG, or WebP, up to 3 MB. Square images look best.
+                      Employees see this instead of the emoji.
+                    </p>
+                    {uploading && (
+                      <p className="text-[11px] font-bold text-bronze mt-1">Uploading…</p>
+                    )}
+                    {form.image_url && !uploading && (
+                      <button
+                        type="button"
+                        onClick={() => setForm({ ...form, image_url: null })}
+                        className="text-[11px] font-bold text-error underline-offset-2 hover:underline mt-1"
+                      >
+                        Remove photo
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="label">
+                  Icon (emoji){form.image_url && <span className="normal-case tracking-normal font-normal text-ink-faint"> — fallback only, photo is showing</span>}
+                </label>
                 <div className="flex gap-2 items-center">
                   <input
                     type="text"

@@ -52,6 +52,8 @@ export interface CatalogItem {
   id: string;
   name: string;
   icon: string;
+  /** Optional product photo. Falls back to `icon` when null. */
+  image_url: string | null;
   points: number;
   peso_value: number;
   source_url: string | null;

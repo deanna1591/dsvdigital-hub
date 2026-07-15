@@ -15,6 +15,7 @@ async function requireAdmin() {
 export type ItemInput = {
   name: string;
   icon: string;
+  image_url: string | null;
   points: number;
   peso_value: number;
   source_url: string;
@@ -41,6 +42,7 @@ export async function addItem(input: ItemInput): Promise<{ error?: string } | vo
   const { error } = await supabase.from("catalog_items").insert({
     name: input.name.trim(),
     icon: input.icon.trim(),
+    image_url: input.image_url || null,
     points: Math.round(input.points),
     peso_value: Math.round(input.peso_value),
     source_url: input.source_url.trim() || null,
@@ -50,6 +52,7 @@ export async function addItem(input: ItemInput): Promise<{ error?: string } | vo
 
   if (error) return { error: error.message };
   revalidatePath("/admin/catalog");
+  revalidatePath("/rewards/catalog");
   revalidatePath("/dashboard");
 }
 
@@ -65,6 +68,7 @@ export async function updateItem(id: string, input: ItemInput): Promise<{ error?
     .update({
       name: input.name.trim(),
       icon: input.icon.trim(),
+      image_url: input.image_url || null,
       points: Math.round(input.points),
       peso_value: Math.round(input.peso_value),
       source_url: input.source_url.trim() || null,
@@ -75,6 +79,7 @@ export async function updateItem(id: string, input: ItemInput): Promise<{ error?
 
   if (error) return { error: error.message };
   revalidatePath("/admin/catalog");
+  revalidatePath("/rewards/catalog");
   revalidatePath("/dashboard");
 }
 
@@ -89,6 +94,7 @@ export async function toggleActive(id: string, nextValue: boolean): Promise<{ er
 
   if (error) return { error: error.message };
   revalidatePath("/admin/catalog");
+  revalidatePath("/rewards/catalog");
   revalidatePath("/dashboard");
 }
 
@@ -114,5 +120,68 @@ export async function deleteItem(id: string): Promise<{ error?: string } | void>
   const { error } = await supabase.from("catalog_items").delete().eq("id", id);
   if (error) return { error: error.message };
   revalidatePath("/admin/catalog");
+  revalidatePath("/rewards/catalog");
+  revalidatePath("/dashboard");
+}
+
+
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024; // 3 MB
+const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+/**
+ * Upload a reward photo and return its public URL.
+ *
+ * Called from the catalog editor before the item itself is saved, so the
+ * file is keyed by a random id rather than the item id — a brand-new item
+ * doesn't have an id yet. The returned URL is then stored on the item.
+ *
+ * A cache-busting ?v= is appended because replacing a photo reuses the
+ * same URL when upsert is on, and browsers would otherwise show the old one.
+ */
+export async function uploadCatalogImage(
+  formData: FormData,
+): Promise<{ url: string } | { error: string }> {
+  const { error: authErr, supabase } = await requireAdmin();
+  if (authErr || !supabase) return { error: authErr || "Auth failed" };
+
+  const file = formData.get("image") as File | null;
+  if (!file || file.size === 0) return { error: "No image selected" };
+  if (file.size > MAX_IMAGE_BYTES) return { error: "Image is over 3 MB — try a smaller one" };
+  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+    return { error: "Image must be PNG, JPG, or WebP" };
+  }
+
+  const ext =
+    file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${crypto.randomUUID()}.${ext}`;
+
+  const { error: upErr } = await supabase.storage
+    .from("catalog-images")
+    .upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: true });
+
+  if (upErr) return { error: `Upload failed: ${upErr.message}` };
+
+  const { data } = supabase.storage.from("catalog-images").getPublicUrl(path);
+  return { url: `${data.publicUrl}?v=${Date.now()}` };
+}
+
+/**
+ * Drop the photo from an item, reverting it to its emoji.
+ *
+ * Leaves the file in the bucket. Storage is cheap, and an admin who
+ * clears a photo by mistake would otherwise lose the original.
+ */
+export async function removeCatalogImage(id: string): Promise<{ error?: string } | void> {
+  const { error: authErr, supabase } = await requireAdmin();
+  if (authErr || !supabase) return { error: authErr || "Auth failed" };
+
+  const { error } = await supabase
+    .from("catalog_items")
+    .update({ image_url: null })
+    .eq("id", id);
+
+  if (error) return { error: error.message };
+  revalidatePath("/admin/catalog");
+  revalidatePath("/rewards/catalog");
   revalidatePath("/dashboard");
 }

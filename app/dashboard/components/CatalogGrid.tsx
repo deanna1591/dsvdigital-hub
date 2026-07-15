@@ -81,7 +81,19 @@ export default function CatalogGrid({
                 canAfford ? "hover:-translate-y-0.5 hover:shadow-y2k-5" : "opacity-60"
               }`}
             >
-              <div className="text-[44px] leading-none mb-3">{item.icon}</div>
+              {item.image_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={item.image_url}
+                  alt={item.name}
+                  loading="lazy"
+                  className="w-full aspect-square object-cover rounded-y2k border-[1.5px] border-graphite mb-3 bg-cream"
+                />
+              ) : (
+                <div className="w-full aspect-square rounded-y2k border-[1.5px] border-dashed border-line mb-3 bg-cream flex items-center justify-center">
+                  <span className="text-[52px] leading-none">{item.icon}</span>
+                </div>
+              )}
               <h3 className="font-serif text-[17px] font-semibold leading-tight mb-1">{item.name}</h3>
               <p className="text-xs text-ink-soft mb-4">₱{item.peso_value.toLocaleString()} value</p>
               <div className="mt-auto flex items-center justify-between gap-3">
@@ -119,7 +131,16 @@ export default function CatalogGrid({
             <div className="px-5 py-4 overflow-y-auto space-y-4">
               {/* Item card */}
               <div className="bg-cream rounded-y2k border-[1.5px] border-line p-3 flex items-center gap-3">
-                <div className="text-[36px] leading-none">{selected.icon}</div>
+                {selected.image_url ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={selected.image_url}
+                    alt=""
+                    className="w-14 h-14 rounded-lg border-[1.5px] border-graphite object-cover shrink-0"
+                  />
+                ) : (
+                  <div className="text-[36px] leading-none">{selected.icon}</div>
+                )}
                 <div className="flex-1 min-w-0">
                   <h4 className="font-serif text-base font-semibold leading-tight">{selected.name}</h4>
                   <p className="text-xs text-ink-soft mt-0.5">₱{selected.peso_value.toLocaleString()} value</p>
