@@ -18,7 +18,7 @@ export default function MyPointsSummary({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
       {/* Spendable balance */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E6ABE1] p-5 sm:p-6">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-lav-4 p-5 sm:p-6">
         <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">
           Available to spend
         </span>
@@ -55,7 +55,7 @@ export default function MyPointsSummary({
       </div>
 
       {/* Points by year */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E8B044] p-5 sm:p-6">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-gold-4 p-5 sm:p-6">
         <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">
           Where your points came from
         </span>

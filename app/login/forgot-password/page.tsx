@@ -1,4 +1,5 @@
 import { requestPasswordReset } from "../actions";
+import ThemeToggle from "@/app/components/ThemeToggle";
 
 export default async function ForgotPasswordPage({
   searchParams,
@@ -8,12 +9,15 @@ export default async function ForgotPasswordPage({
   const params = await searchParams;
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-cotton relative overflow-hidden">
+      <div className="absolute top-4 right-4 z-10">
+        <ThemeToggle />
+      </div>
       <div className="absolute top-10 left-10 w-60 h-60 bg-lavender/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-bubblegum/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-md relative">
         <div className="flex flex-col items-center gap-3 mb-8">
-          <div className="w-24 h-24 bg-paper rounded-2xl border-[1.5px] border-graphite shadow-[4px_4px_0_#E8B044] flex items-center justify-center p-2">
+          <div className="w-24 h-24 bg-paper rounded-2xl border-[1.5px] border-graphite shadow-gold-4 flex items-center justify-center p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-icon.png" alt="DSV Digital" className="w-full h-full object-contain" />
           </div>
@@ -22,7 +26,7 @@ export default async function ForgotPasswordPage({
           </div>
         </div>
 
-        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-7 sm:p-8 shadow-[6px_6px_0_#E6ABE1]">
+        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-7 sm:p-8 shadow-lav-6">
           <h2 className="font-serif text-2xl font-semibold mb-1">Reset your password</h2>
           <p className="text-sm text-ink-soft mb-6">
             Enter your work email and we'll send you a link to set a new password.

@@ -3,7 +3,7 @@ import type { EmployeeBalance } from "@/lib/types";
 export default function BalanceHero({ me, activeOrders }: { me: EmployeeBalance; activeOrders: number }) {
   const firstName = me.name.split(" ")[0];
   return (
-    <div className="bg-graphite text-paper p-6 sm:p-9 rounded-y2k mb-8 grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-6 md:gap-8 items-center border-[1.5px] border-graphite shadow-[6px_6px_0_#E6ABE1] relative overflow-hidden">
+    <div className="bg-graphite text-paper p-6 sm:p-9 rounded-y2k mb-8 grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-6 md:gap-8 items-center border-[1.5px] border-graphite shadow-lav-6 relative overflow-hidden">
       {/* Decorative dot pattern */}
       <div className="absolute -top-4 -right-4 w-32 h-32 bg-goldrush/10 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-lavender/10 rounded-full blur-3xl pointer-events-none" />

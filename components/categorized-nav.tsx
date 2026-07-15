@@ -105,7 +105,7 @@ export default function CategorizedNav() {
                   href={tab.href}
                   className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all border-[1.5px] ${
                     isActive
-                      ? "bg-lavender text-graphite border-graphite shadow-[2px_2px_0_#272727]"
+                      ? "bg-lavender text-graphite border-graphite shadow-y2k-2"
                       : "bg-transparent text-ink-soft border-transparent hover:text-graphite hover:bg-cream"
                   }`}
                 >

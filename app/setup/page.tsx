@@ -13,7 +13,7 @@ export default async function SetupPage() {
       <div className="absolute top-10 left-10 w-60 h-60 bg-lavender/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-bubblegum/40 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-8 max-w-md text-center shadow-[6px_6px_0_#E6ABE1] relative">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-8 max-w-md text-center shadow-lav-6 relative">
         <div className="text-5xl mb-4">👋</div>
         <h1 className="font-serif text-2xl font-semibold mb-2">Hi there!</h1>
         <p className="text-sm text-ink-soft mb-6 leading-relaxed">

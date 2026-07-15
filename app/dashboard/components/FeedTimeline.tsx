@@ -27,7 +27,7 @@ function timeAgo(dateStr: string): string {
 export default function FeedTimeline({ events, currentUserName }: { events: FeedEvent[]; currentUserName: string }) {
   if (events.length === 0) {
     return (
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-16 text-center">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-16 text-center">
         <div className="text-5xl mb-3">📭</div>
         <p className="font-serif text-xl font-semibold mb-1">No activity yet</p>
         <p className="text-ink-soft text-sm">When teammates complete missions or redeem rewards, you'll see it here.</p>
@@ -55,7 +55,7 @@ function FeedCard({ event, isOwn }: { event: FeedEvent; isOwn: boolean }) {
   const firstName = event.employee_name.split(" ")[0];
 
   return (
-    <article className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-5 ${isOwn ? "ring-2 ring-accent-2/30" : ""}`}>
+    <article className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-5 ${isOwn ? "ring-2 ring-accent-2/30" : ""}`}>
       <header className="flex items-start gap-3 mb-3">
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"

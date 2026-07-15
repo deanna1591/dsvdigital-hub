@@ -10,7 +10,7 @@ export default function ComingSoon({
   teasers?: string[];
 }) {
   return (
-    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-8 sm:p-12 shadow-[4px_4px_0_#E6ABE1] max-w-2xl mx-auto text-center">
+    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-8 sm:p-12 shadow-lav-4 max-w-2xl mx-auto text-center">
       <div className="text-5xl sm:text-6xl mb-4">{emoji}</div>
       <h1 className="font-serif text-2xl sm:text-3xl font-semibold mb-3">{title}</h1>
       <p className="text-ink-soft mb-6 leading-relaxed">{description}</p>

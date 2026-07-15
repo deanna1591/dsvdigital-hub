@@ -75,7 +75,7 @@ export default function SparksList({ sparks, todayDayOfYear }: { sparks: Spark[]
       )}
 
       {creating && (
-        <form action={handleCreate} className="bg-paper border-[1.5px] border-graphite rounded-y2k p-5 mb-4 shadow-[2px_2px_0_#E6ABE1]">
+        <form action={handleCreate} className="bg-paper border-[1.5px] border-graphite rounded-y2k p-5 mb-4 shadow-lav-2">
           <h3 className="font-serif text-lg font-semibold mb-3">New spark</h3>
           <SparkFields defaultDay={todayDayOfYear} />
           <div className="flex gap-3 mt-3">
@@ -99,7 +99,7 @@ export default function SparksList({ sparks, todayDayOfYear }: { sparks: Spark[]
               <li key={spark.id}>
                 <form
                   action={handleUpdate}
-                  className="bg-paper border-[1.5px] border-graphite rounded-y2k p-5 shadow-[2px_2px_0_#E6ABE1]"
+                  className="bg-paper border-[1.5px] border-graphite rounded-y2k p-5 shadow-lav-2"
                 >
                   <input type="hidden" name="id" value={spark.id} />
                   <div className="flex justify-between items-baseline mb-3">
@@ -128,7 +128,7 @@ export default function SparksList({ sparks, todayDayOfYear }: { sparks: Spark[]
               key={spark.id}
               className={`flex items-center gap-3 bg-paper border-[1.5px] rounded-y2k p-3 transition-all ${
                 spark.is_active ? "border-graphite" : "border-line opacity-60"
-              } ${isToday ? "shadow-[2px_2px_0_#E8B044]" : ""}`}
+              } ${isToday ? "shadow-gold-2" : ""}`}
             >
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center text-xl border-[1.5px] border-graphite shrink-0"

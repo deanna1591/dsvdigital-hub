@@ -163,7 +163,7 @@ export default function BingoBoardV2({
     <div className="space-y-6">
       {/* Header */}
       <div
-        className="rounded-y2k overflow-hidden border-[1.5px] border-graphite shadow-[6px_6px_0_#272727]"
+        className="rounded-y2k overflow-hidden border-[1.5px] border-graphite shadow-y2k-6"
         style={{ background: gradient }}
       >
         <div className="p-6 sm:p-8 text-paper">
@@ -262,7 +262,7 @@ export default function BingoBoardV2({
           onClick={() => !pending && closeModal()}
         >
           <div
-            className="bg-paper rounded-y2k max-w-lg w-full border-[1.5px] border-graphite overflow-hidden max-h-[90vh] flex flex-col shadow-[4px_4px_0_#272727]"
+            className="bg-paper rounded-y2k max-w-lg w-full border-[1.5px] border-graphite overflow-hidden max-h-[90vh] flex flex-col shadow-y2k-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div

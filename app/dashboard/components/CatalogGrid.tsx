@@ -59,7 +59,7 @@ export default function CatalogGrid({
   return (
     <>
       {/* Balance banner up top */}
-      <div className="mb-6 p-4 bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#E6ABE1] flex items-baseline gap-3 flex-wrap">
+      <div className="mb-6 p-4 bg-paper border-[1.5px] border-graphite rounded-y2k shadow-lav-3 flex items-baseline gap-3 flex-wrap">
         <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-ink-soft">Available balance</span>
         <strong className="font-serif text-3xl font-bold text-graphite">
           {balance.toLocaleString()}
@@ -77,8 +77,8 @@ export default function CatalogGrid({
           return (
             <div
               key={item.id}
-              className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-5 transition-all flex flex-col ${
-                canAfford ? "hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#272727]" : "opacity-60"
+              className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-5 transition-all flex flex-col ${
+                canAfford ? "hover:-translate-y-0.5 hover:shadow-y2k-5" : "opacity-60"
               }`}
             >
               <div className="text-[44px] leading-none mb-3">{item.icon}</div>
@@ -109,7 +109,7 @@ export default function CatalogGrid({
           onClick={closeModal}
         >
           <div
-            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-[4px_4px_0_#272727] max-h-[92vh] flex flex-col"
+            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-y2k-4 max-h-[92vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 pt-4 pb-3 border-b-[1.5px] border-graphite bg-cream">

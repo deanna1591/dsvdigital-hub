@@ -42,7 +42,7 @@ export default async function AdminSparksPage() {
       </div>
 
       {/* Today's spark callout */}
-      <div className="mb-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-4 shadow-[2px_2px_0_#E8B044]">
+      <div className="mb-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-4 shadow-gold-2">
         <div className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold mb-1">
           Today · day {todayDayOfYear}
         </div>

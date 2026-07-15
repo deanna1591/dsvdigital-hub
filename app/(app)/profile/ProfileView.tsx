@@ -68,16 +68,16 @@ export default function ProfileView({ profile }: { profile: ProfileDetails }) {
   return (
     <div className="max-w-2xl mx-auto">
       {toast && (
-        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-[3px_3px_0_#E6ABE1] font-bold text-sm">
+        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-lav-3 font-bold text-sm">
           {toast}
         </div>
       )}
 
       {!editing ? (
-        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E6ABE1] p-6 sm:p-8">
+        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-lav-4 p-6 sm:p-8">
           <div className="flex items-start gap-5 mb-6 flex-wrap">
             {/* Avatar */}
-            <div className="w-24 h-24 rounded-full border-[1.5px] border-graphite overflow-hidden bg-cream shrink-0 flex items-center justify-center shadow-[3px_3px_0_#272727]">
+            <div className="w-24 h-24 rounded-full border-[1.5px] border-graphite overflow-hidden bg-cream shrink-0 flex items-center justify-center shadow-y2k-3">
               {profile.photo_url ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={profile.photo_url} alt={profile.name} className="w-full h-full object-cover" />
@@ -124,7 +124,7 @@ export default function ProfileView({ profile }: { profile: ProfileDetails }) {
       ) : (
         <form
           action={handleSubmit}
-          className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E6ABE1] p-6 sm:p-8"
+          className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-lav-4 p-6 sm:p-8"
         >
           <div className="mb-5">
             <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Edit your profile</span>
@@ -194,7 +194,7 @@ export default function ProfileView({ profile }: { profile: ProfileDetails }) {
       )}
 
       {/* Password & security card */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#A8D8C0] p-6 sm:p-8 mt-4">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-good-4 p-6 sm:p-8 mt-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
             <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Security</span>

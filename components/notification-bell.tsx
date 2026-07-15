@@ -79,7 +79,7 @@ export default function NotificationBell({ userId, isAdmin }: { userId: string; 
           />
 
           {/* Panel */}
-          <div className="absolute right-0 mt-2 w-[340px] sm:w-[400px] max-w-[calc(100vw-2rem)] bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#272727] z-50 max-h-[480px] flex flex-col overflow-hidden">
+          <div className="absolute right-0 mt-2 w-[340px] sm:w-[400px] max-w-[calc(100vw-2rem)] bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-4 z-50 max-h-[480px] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 border-b-[1.5px] border-graphite bg-cream">
               <h3 className="font-serif text-base font-semibold">
                 Notifications {isAdmin && <span className="text-xs font-sans font-normal text-ink-soft">· admin</span>}

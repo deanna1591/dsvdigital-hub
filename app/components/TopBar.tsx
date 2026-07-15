@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/login/actions";
 import NotificationBell from "@/components/notification-bell";
+import ThemeToggle from "@/app/components/ThemeToggle";
 import type { EmployeeBalance } from "@/lib/types";
 
 export default function TopBar({
@@ -17,7 +18,7 @@ export default function TopBar({
     <header className="bg-paper border-b-[1.5px] border-graphite px-4 sm:px-6 py-2.5 sm:py-3 sticky top-0 z-50 shadow-[0_2px_0_rgba(39,39,39,0.04)]">
       <div className="max-w-[1280px] mx-auto flex items-center justify-between flex-wrap gap-3">
         <Link href="/today" className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-paper flex items-center justify-center rounded-lg border-[1.5px] border-graphite shadow-[2px_2px_0_#E8B044] group-hover:shadow-[3px_3px_0_#E8B044] group-hover:-translate-x-px group-hover:-translate-y-px transition-all overflow-hidden p-0.5">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-paper flex items-center justify-center rounded-lg border-[1.5px] border-graphite shadow-gold-2 group-hover:shadow-gold-3 group-hover:-translate-x-px group-hover:-translate-y-px transition-all overflow-hidden p-0.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-icon.png" alt="DSV Digital" className="w-full h-full object-contain" />
           </div>
@@ -51,6 +52,7 @@ export default function TopBar({
         )}
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
           <NotificationBell userId={userId} isAdmin={isAdmin} />
           <Link
             href="/profile"

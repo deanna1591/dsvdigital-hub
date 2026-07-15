@@ -95,7 +95,7 @@ export default function BoardsList({ boards }: { boards: BingoBoardRow[] }) {
       {creating && (
         <form
           action={handleCreate}
-          className="mb-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-5 shadow-[2px_2px_0_#E6ABE1]"
+          className="mb-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-5 shadow-lav-2"
         >
           <h2 className="font-serif text-lg font-semibold mb-3">New bingo board</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -242,7 +242,7 @@ function BoardCard({
 
   return (
     <div
-      className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[2px_2px_0_#272727] p-4 ${
+      className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-2 p-4 ${
         compact ? "opacity-75" : ""
       }`}
     >

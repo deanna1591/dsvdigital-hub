@@ -51,7 +51,7 @@ export default function PhotoboothGallery({ strips }: { strips: Strip[] }) {
         {strips.map((s) => (
           <div
             key={s.id}
-            className="border-[1.5px] border-graphite rounded-y2k bg-paper shadow-[2px_2px_0_#272727] overflow-hidden flex flex-col"
+            className="border-[1.5px] border-graphite rounded-y2k bg-paper shadow-y2k-2 overflow-hidden flex flex-col"
           >
             <button
               onClick={() => setOpenId(s.id)}
@@ -103,7 +103,7 @@ export default function PhotoboothGallery({ strips }: { strips: Strip[] }) {
           <img
             src={strips.find((s) => s.id === openId)?.image_url}
             alt="Strip"
-            className="max-h-[90vh] border-[3px] border-paper shadow-[6px_6px_0_#E6ABE1]"
+            className="max-h-[90vh] border-[3px] border-paper shadow-lav-6"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

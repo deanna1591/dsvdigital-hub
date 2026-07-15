@@ -195,7 +195,7 @@ export default function SummaryTable({
       </div>
 
       {/* Table */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] overflow-x-auto">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-cream border-b-[1.5px] border-graphite text-left">
@@ -352,7 +352,7 @@ function Cell({ value, highlight }: { value: number; highlight?: boolean }) {
 
 function StatCard({ label, value, accent }: { label: string; value: string; accent: string }) {
   return (
-    <div className={`${accent} border-[1.5px] border-graphite rounded-y2k p-3 shadow-[2px_2px_0_#272727]`}>
+    <div className={`${accent} border-[1.5px] border-graphite rounded-y2k p-3 shadow-y2k-2`}>
       <div className="text-[10px] tracking-[0.15em] uppercase font-bold">{label}</div>
       <div className="font-serif text-2xl font-bold mt-1">{value}</div>
     </div>

@@ -3,52 +3,109 @@
 @tailwind utilities;
 
 /* =====================================================
-   Y2K design tokens (matches the mockup palette)
+   Y2K design tokens.
+
+   Stored as raw "R G B" channel triplets, not hex, so Tailwind's
+   opacity modifiers keep working — bg-error/10, bg-cream/40 etc.
+   compile to rgb(var(--error) / 0.1). See tailwind.config.ts.
+
+   --shadow is the colour of the chunky offset shadows. It's the
+   ink colour in light mode; in dark mode a plain black shadow
+   would vanish against a dark page, so it lifts to a visible
+   near-black that still reads as a hard edge.
    ===================================================== */
 :root {
-  --cotton: #F4EBE8;
-  --paper:  #F5F5F5;
-  --cream:  #FAF6F0;
-  --ink:    #272727;
-  --graphite: #272727;
-  --ink-soft: #5a5a5a;
-  --ink-faint: #8a8a8a;
-  --lavender: #E6ABE1;
-  --goldrush: #E8B044;
-  --bubblegum: #F8D5F3;
-  --bronze: #925F3A;
-  --line: #E0DCD3;
-  --frost: #ECEBE7;
-  --good: #5C8C5A;
-  --warn: #C7892A;
-  --error: #B04D45;
+  --cotton:    244 235 232;
+  --paper:     245 245 245;
+  --cream:     250 246 240;
+  --ink:        39  39  39;
+  --graphite:   39  39  39;
+  --ink-soft:   90  90  90;
+  --ink-faint: 138 138 138;
+  --lavender:  230 171 225;
+  --goldrush:  232 176  68;
+  --bubblegum: 248 213 243;
+  --bronze:    146  95  58;
+  --line:      224 220 211;
+  --frost:     236 235 231;
+  --good:       92 140  90;
+  --warn:      199 137  42;
+  --error:     176  77  69;
+  --shadow:     39  39  39;
+}
+
+.dark {
+  /* Surfaces: warm near-blacks, keeping the cream/paper relationship
+     (page darkest, cards lifted) rather than inverting it. */
+  --cotton:     26  24  26;
+  --paper:      38  35  39;
+  --cream:      48  44  50;
+  --frost:      58  54  60;
+
+  /* Text: off-white rather than pure white, easier on the eyes.
+     graphite doubles as the border colour throughout the app, so it
+     has to stay legible against paper. */
+  --ink:       242 238 240;
+  --graphite:  228 222 228;
+  --ink-soft:  168 162 170;
+  --ink-faint: 124 118 126;
+  --line:       70  65  73;
+
+  /* Accents: desaturated a touch so they don't glare on a dark page,
+     while staying recognisably the same palette. */
+  --lavender:  198 138 193;
+  --goldrush:  214 158  60;
+  --bubblegum: 106  68 102;
+  --bronze:    198 146 108;
+  --good:      124 176 121;
+  --warn:      214 154  66;
+  --error:     224 118 110;
+
+  --shadow:     12  10  13;
 }
 
 @layer base {
   html, body {
-    background: var(--cotton);
-    color: var(--graphite);
+    background: rgb(var(--cotton));
+    color: rgb(var(--graphite));
   }
+  /* Theme swap shouldn't strobe, but respect reduced-motion. */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.theme-transition,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+      transition: none;
+    }
+  }
+  /* Native controls (date pickers, scrollbars) follow the theme */
+  .dark { color-scheme: dark; }
 }
 
 @layer components {
   /* Chunky Y2K buttons */
   .btn {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-graphite text-paper border-[1.5px] border-graphite disabled:bg-ink-faint disabled:cursor-not-allowed;
-    box-shadow: 3px 3px 0 var(--graphite);
+    box-shadow: 3px 3px 0 rgb(var(--shadow));
   }
-  .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--graphite); }
-  .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--graphite); }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgb(var(--shadow)); }
+  .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgb(var(--shadow)); }
   .btn-sm { @apply px-3 py-1.5 text-xs; }
   .btn-ghost {
     @apply bg-transparent text-graphite border-[1.5px] border-graphite;
     box-shadow: none;
   }
-  .btn-ghost:hover { background: var(--cream); transform: none; box-shadow: none; }
-  .btn-primary { background: var(--goldrush); color: var(--graphite); }
-  .btn-lavender { background: var(--lavender); color: var(--graphite); }
-  .btn-good { background: var(--good); color: var(--paper); }
-  .btn-warn { background: var(--warn); color: var(--paper); }
+  .btn-ghost:hover { background: rgb(var(--cream)); transform: none; box-shadow: none; }
+  .btn-primary { background: rgb(var(--goldrush)); color: rgb(var(--ink)); }
+  .btn-lavender { background: rgb(var(--lavender)); color: rgb(var(--ink)); }
+  .btn-good { background: rgb(var(--good)); color: rgb(var(--paper)); }
+  .btn-warn { background: rgb(var(--warn)); color: rgb(var(--paper)); }
 
   /* Inputs */
   .input {
@@ -64,18 +121,18 @@
   /* Y2K cards */
   .card {
     @apply bg-paper border-[1.5px] border-graphite rounded-y2k p-5;
-    box-shadow: 3px 3px 0 var(--graphite);
+    box-shadow: 3px 3px 0 rgb(var(--shadow));
   }
 
   /* Pills */
   .pill {
     @apply inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold;
   }
-  .pill-pending    { background: var(--bubblegum); color: var(--graphite); }
-  .pill-processing { background: var(--frost); color: var(--graphite); }
-  .pill-delivered  { background: var(--good); color: var(--paper); }
-  .pill-rejected   { background: var(--error); color: var(--paper); }
-  .pill-good       { background: var(--good); color: var(--paper); }
+  .pill-pending    { background: rgb(var(--bubblegum)); color: rgb(var(--ink)); }
+  .pill-processing { background: rgb(var(--frost));     color: rgb(var(--ink)); }
+  .pill-delivered  { background: rgb(var(--good));      color: rgb(var(--paper)); }
+  .pill-rejected   { background: rgb(var(--error));     color: rgb(var(--paper)); }
+  .pill-good       { background: rgb(var(--good));      color: rgb(var(--paper)); }
 
   /* Admin section headers */
   .admin-section-h2 {

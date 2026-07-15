@@ -9,14 +9,14 @@ export default function MusicRoom() {
   return (
     <div className="max-w-3xl mx-auto">
       {/* Header */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#F8D5F3] p-6 mb-6">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-bub-4 p-6 mb-6">
         <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Music</span>
         <h2 className="font-serif text-2xl sm:text-3xl font-semibold mt-1">Pick a tape</h2>
         <p className="text-sm text-ink-soft mt-1">Four hand-picked playlists. No points, just vibes.</p>
       </div>
 
       {/* Now playing — Spotify embed */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] overflow-hidden mb-6">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 overflow-hidden mb-6">
         <div
           className="px-4 py-3 border-b-[1.5px] border-graphite flex items-center gap-3"
           style={{ background: selected.color }}
@@ -77,8 +77,8 @@ function CassetteCard({
       onClick={onClick}
       className={`border-[1.5px] border-graphite rounded-y2k overflow-hidden text-left transition-all ${
         isSelected
-          ? "shadow-[4px_4px_0_#E8B044] -translate-x-px -translate-y-px"
-          : "shadow-[2px_2px_0_#272727] hover:shadow-[3px_3px_0_#272727] hover:-translate-x-px hover:-translate-y-px"
+          ? "shadow-gold-4 -translate-x-px -translate-y-px"
+          : "shadow-y2k-2 hover:shadow-y2k-3 hover:-translate-x-px hover:-translate-y-px"
       }`}
       aria-pressed={isSelected}
     >

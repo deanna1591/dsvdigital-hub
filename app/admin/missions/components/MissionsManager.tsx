@@ -140,7 +140,7 @@ export default function MissionsManager({ missions }: { missions: Mission[] }) {
       </div>
 
       {missions.length === 0 ? (
-        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-16 text-center">
+        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-16 text-center">
           <div className="text-5xl mb-3">🎯</div>
           <p className="text-ink-soft mb-4">No missions yet.</p>
           <button className="btn" onClick={openAdd}>Create your first mission</button>
@@ -181,7 +181,7 @@ function MissionCard({
   const gradient = `linear-gradient(135deg, ${m.cover_color} 0%, ${darken(m.cover_color, 25)} 100%)`;
   const expiresSoon = m.expires_at && (new Date(m.expires_at).getTime() - Date.now()) < 7 * 24 * 60 * 60 * 1000;
   return (
-    <div className={`rounded-xl overflow-hidden border-[1.5px] border-ink shadow-[4px_4px_0_#272727] ${!m.is_active ? "opacity-50" : ""}`}>
+    <div className={`rounded-xl overflow-hidden border-[1.5px] border-ink shadow-y2k-4 ${!m.is_active ? "opacity-50" : ""}`}>
       <div className="relative h-44 p-5 text-white flex flex-col justify-between" style={{ background: gradient }}>
         <div className="flex justify-between items-start gap-2">
           <div className="flex gap-1.5 flex-wrap">

@@ -75,7 +75,7 @@ function TaskColumn({
 
   return (
     <div
-      className="border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] overflow-hidden flex flex-col min-h-[240px]"
+      className="border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 overflow-hidden flex flex-col min-h-[240px]"
       style={{ background: "var(--paper)" }}
     >
       {/* Header */}
@@ -209,7 +209,7 @@ function TaskCard({ task }: { task: Task }) {
       {menuOpen && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setMenuOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-40 bg-paper border-[1.5px] border-graphite rounded-lg shadow-[3px_3px_0_#272727] py-1 min-w-[140px]">
+          <div className="absolute right-0 top-full mt-1 z-40 bg-paper border-[1.5px] border-graphite rounded-lg shadow-y2k-3 py-1 min-w-[140px]">
             <div className="px-2 py-1 text-[10px] tracking-wider uppercase font-bold text-ink-faint border-b border-line">
               Move to
             </div>

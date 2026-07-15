@@ -65,7 +65,7 @@ export default function PhotoCleanup({
   return (
     <div>
       {/* Totals */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[2px_2px_0_#272727] p-4 mb-6 flex items-center justify-between gap-4 flex-wrap">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-2 p-4 mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div>
           <div className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Photos in storage</div>
           <div className="font-serif text-3xl font-semibold mt-0.5">{totalPhotos}</div>
@@ -97,7 +97,7 @@ export default function PhotoCleanup({
           {groups.map((group) => (
             <section
               key={group.board.id}
-              className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] overflow-hidden"
+              className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 overflow-hidden"
             >
               <div className="px-4 py-3 border-b-[1.5px] border-graphite bg-cream flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3 min-w-0">
@@ -189,7 +189,7 @@ export default function PhotoCleanup({
           <img
             src={lightbox.photo_url}
             alt={lightbox.square_name}
-            className="max-h-[90vh] max-w-full border-[3px] border-paper shadow-[6px_6px_0_#E6ABE1]"
+            className="max-h-[90vh] max-w-full border-[3px] border-paper shadow-lav-6"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

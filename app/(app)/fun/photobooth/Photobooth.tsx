@@ -182,7 +182,7 @@ export default function Photobooth() {
 
   // ─── Render ──────────────────────────────────────────────────
   return (
-    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#F8D5F3] p-5 sm:p-7 mb-8">
+    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-bub-4 p-5 sm:p-7 mb-8">
       <div className="mb-5">
         <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Photobooth</span>
         <h2 className="font-serif text-2xl sm:text-3xl font-semibold mt-1">Make a strip</h2>
@@ -228,7 +228,7 @@ export default function Photobooth() {
                   disabled={capturing}
                   className={`border-[1.5px] rounded-y2k p-2.5 text-center transition-all disabled:opacity-50 ${
                     frameId === f.id
-                      ? "border-graphite shadow-[2px_2px_0_#272727] -translate-x-px -translate-y-px"
+                      ? "border-graphite shadow-y2k-2 -translate-x-px -translate-y-px"
                       : "border-line hover:border-graphite"
                   }`}
                   style={{ background: f.bg }}
@@ -316,7 +316,7 @@ export default function Photobooth() {
                     )}
                     {countdown !== null && (
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="font-serif text-[140px] sm:text-[180px] font-bold text-paper drop-shadow-[3px_3px_0_#272727]">
+                        <div className="font-serif text-[140px] sm:text-[180px] font-bold text-paper drop-shadow-y2k-3">
                           {countdown}
                         </div>
                       </div>
@@ -398,7 +398,7 @@ export default function Photobooth() {
               <canvas
                 ref={stripCanvasRef}
                 style={{ width: 280, height: 840, imageRendering: "pixelated" }}
-                className="block border-[1.5px] border-graphite shadow-[4px_4px_0_#272727]"
+                className="block border-[1.5px] border-graphite shadow-y2k-4"
               />
             </div>
           )}
@@ -417,7 +417,7 @@ export default function Photobooth() {
               <img
                 src={savedUrl}
                 alt="Your strip"
-                className="mx-auto max-h-80 border-[1.5px] border-graphite shadow-[3px_3px_0_#272727]"
+                className="mx-auto max-h-80 border-[1.5px] border-graphite shadow-y2k-3"
               />
             </div>
           )}
@@ -459,7 +459,7 @@ function FramePreview({
 
   return (
     <div
-      className="border-[3px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] overflow-hidden"
+      className="border-[3px] border-graphite rounded-y2k shadow-y2k-3 overflow-hidden"
       style={{ background: frame.bg }}
     >
       {/* Top decorative row */}

@@ -53,7 +53,7 @@ export default function HabitsList({
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E6ABE1] p-6 mb-6">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-lav-4 p-6 mb-6">
         <div className="flex items-baseline justify-between mb-3 gap-3 flex-wrap">
           <div>
             <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Habits</span>
@@ -319,7 +319,7 @@ function EmojiPicker({ name, defaultValue }: { name: string; defaultValue: strin
             onClick={() => setSelected(e)}
             className={`text-xl py-2 rounded-lg border-[1.5px] transition-all ${
               selected === e
-                ? "border-graphite bg-lavender shadow-[2px_2px_0_#272727]"
+                ? "border-graphite bg-lavender shadow-y2k-2"
                 : "border-line hover:border-graphite bg-paper"
             }`}
           >

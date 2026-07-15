@@ -101,7 +101,7 @@ export default function ClaimsReview({
       )}
 
       {toast && (
-        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-[3px_3px_0_#E6ABE1] font-bold text-sm">
+        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-lav-3 font-bold text-sm">
           {toast}
         </div>
       )}
@@ -121,7 +121,7 @@ export default function ClaimsReview({
           {list.map((c) => (
             <li
               key={c.id}
-              className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[2px_2px_0_#272727] overflow-hidden"
+              className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-2 overflow-hidden"
             >
               <div className="flex flex-col sm:flex-row">
                 {/* Photo or placeholder */}
@@ -223,7 +223,7 @@ export default function ClaimsReview({
           onClick={() => !pendingTransition && setRejectingId(null)}
         >
           <div
-            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-[4px_4px_0_#272727]"
+            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-y2k-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 pt-4 pb-3 border-b-[1.5px] border-graphite bg-cream">
@@ -276,7 +276,7 @@ export default function ClaimsReview({
           <img
             src={lightbox}
             alt="Proof"
-            className="max-h-[90vh] max-w-full border-[3px] border-paper shadow-[6px_6px_0_#E6ABE1]"
+            className="max-h-[90vh] max-w-full border-[3px] border-paper shadow-lav-6"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

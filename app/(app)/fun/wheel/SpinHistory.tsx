@@ -43,7 +43,7 @@ function SpinRow({ spin }: { spin: Spin }) {
   const hasReflection = !!spin.reflected_at;
 
   return (
-    <li className="bg-paper border-[1.5px] border-graphite rounded-y2k p-4 shadow-[2px_2px_0_#272727]">
+    <li className="bg-paper border-[1.5px] border-graphite rounded-y2k p-4 shadow-y2k-2">
       <div className="flex items-start gap-3">
         <span className="text-xl shrink-0 leading-none mt-0.5">🪩</span>
         <div className="min-w-0 flex-1">

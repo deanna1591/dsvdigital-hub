@@ -69,7 +69,7 @@ export default function MoodWheel() {
   }
 
   return (
-    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E6ABE1] p-6 sm:p-8 mb-8">
+    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-lav-4 p-6 sm:p-8 mb-8">
       {/* Header */}
       <div className="flex justify-between items-start mb-1">
         <div>
@@ -94,7 +94,7 @@ export default function MoodWheel() {
             <button
               key={m.key}
               onClick={() => selectMood(m)}
-              className="border-[1.5px] border-graphite rounded-y2k p-5 text-center transition-all hover:-translate-y-0.5 hover:translate-x-[-1px] hover:shadow-[3px_3px_0_#272727] active:translate-x-0 active:translate-y-0 active:shadow-none"
+              className="border-[1.5px] border-graphite rounded-y2k p-5 text-center transition-all hover:-translate-y-0.5 hover:translate-x-[-1px] hover:shadow-y2k-3 active:translate-x-0 active:translate-y-0 active:shadow-none"
               style={{ background: m.color }}
             >
               <div className="text-4xl mb-2 leading-none">{m.emoji}</div>

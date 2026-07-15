@@ -33,7 +33,7 @@ export default function MoodQuickCheck({ alreadyCheckedIn }: { alreadyCheckedIn:
   if (saved) {
     const m = MOODS.find((x) => x.key === saved);
     return (
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[2px_2px_0_#272727] p-5 text-center mb-8">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-2 p-5 text-center mb-8">
         <div className="text-3xl mb-1 animate-bounce">{m?.emoji}</div>
         <p className="text-sm">
           Saved! Feeling <strong>{m?.label.toLowerCase()}</strong>.{" "}
@@ -46,7 +46,7 @@ export default function MoodQuickCheck({ alreadyCheckedIn }: { alreadyCheckedIn:
   }
 
   return (
-    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[2px_2px_0_#272727] p-5 mb-8">
+    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-2 p-5 mb-8">
       <div className="flex items-baseline justify-between mb-3 gap-3 flex-wrap">
         <h3 className="font-serif text-lg font-semibold">
           {alreadyCheckedIn ? "How are you feeling now?" : "How are you feeling?"}
@@ -61,7 +61,7 @@ export default function MoodQuickCheck({ alreadyCheckedIn }: { alreadyCheckedIn:
             key={m.key}
             onClick={() => quickSave(m.key)}
             disabled={pending}
-            className="border-[1.5px] border-graphite rounded-lg p-2.5 text-center hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#272727] transition-all disabled:opacity-50"
+            className="border-[1.5px] border-graphite rounded-lg p-2.5 text-center hover:-translate-y-0.5 hover:shadow-y2k-2 transition-all disabled:opacity-50"
             style={{ background: m.color }}
             aria-label={m.label}
             title={m.label}

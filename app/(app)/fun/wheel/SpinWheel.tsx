@@ -93,7 +93,7 @@ export default function SpinWheel({ initialSpinCount }: { initialSpinCount: numb
   }
 
   return (
-    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#F8D5F3] p-6 sm:p-8 mb-8">
+    <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-bub-4 p-6 sm:p-8 mb-8">
       {/* Header */}
       <div className="flex items-start justify-between mb-6 gap-3 flex-wrap">
         <div>
@@ -124,7 +124,7 @@ export default function SpinWheel({ initialSpinCount }: { initialSpinCount: numb
               />
             </div>
             <div
-              className="absolute inset-0 rounded-full border-[3px] border-graphite shadow-[4px_4px_0_#272727] overflow-hidden"
+              className="absolute inset-0 rounded-full border-[3px] border-graphite shadow-y2k-4 overflow-hidden"
               style={{
                 transform: `rotate(${rotation}deg)`,
                 transition: stage === "spinning" ? "transform 2.2s cubic-bezier(0.17, 0.67, 0.16, 1)" : "none",
@@ -183,7 +183,7 @@ export default function SpinWheel({ initialSpinCount }: { initialSpinCount: numb
         <div className="py-2">
           {/* Activity card */}
           <div
-            className="border-[1.5px] border-graphite rounded-y2k p-6 sm:p-8 shadow-[3px_3px_0_#272727]"
+            className="border-[1.5px] border-graphite rounded-y2k p-6 sm:p-8 shadow-y2k-3"
             style={{ background: "var(--bubblegum)" }}
           >
             <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
@@ -219,7 +219,7 @@ export default function SpinWheel({ initialSpinCount }: { initialSpinCount: numb
 
           {/* Reflection form */}
           {stage === "result" && (
-            <div className="mt-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-5 sm:p-6 shadow-[2px_2px_0_#272727]">
+            <div className="mt-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-5 sm:p-6 shadow-y2k-2">
               <div className="mb-4">
                 <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">Reflection</span>
                 <h4 className="font-serif text-lg font-semibold mt-1">
@@ -296,7 +296,7 @@ export default function SpinWheel({ initialSpinCount }: { initialSpinCount: numb
 
           {/* Reflection saved state */}
           {stage === "reflection_saved" && (
-            <div className="mt-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-6 text-center shadow-[2px_2px_0_#272727]">
+            <div className="mt-6 bg-paper border-[1.5px] border-graphite rounded-y2k p-6 text-center shadow-y2k-2">
               <div className="text-4xl mb-2">✏️</div>
               <h4 className="font-serif text-lg font-semibold mb-1">Reflection saved</h4>
               <p className="text-sm text-ink-soft mb-4">Tucked into your spin history.</p>

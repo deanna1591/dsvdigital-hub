@@ -80,7 +80,7 @@ export default function BoardEditor({
   return (
     <div>
       {/* Board meta */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-5 shadow-[2px_2px_0_#272727] mb-6">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-5 shadow-y2k-2 mb-6">
         <div className="flex items-start gap-4 flex-wrap">
           <div className="text-4xl">{board.theme}</div>
           <div className="flex-1 min-w-0">
@@ -152,7 +152,7 @@ export default function BoardEditor({
       )}
 
       {/* 5x5 grid editor */}
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-4 shadow-[3px_3px_0_#272727]">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k p-4 shadow-y2k-3">
         {/* Readiness banner — only shown for draft boards */}
         {board.status === "draft" && (
           <ReadinessBanner squares={squares} boardId={board.id} />
@@ -200,7 +200,7 @@ export default function BoardEditor({
           onClick={() => !pending && setEditingSquare(null)}
         >
           <div
-            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-[4px_4px_0_#272727]"
+            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-y2k-4"
             onClick={(e) => e.stopPropagation()}
           >
             <form action={handleSaveSquare}>

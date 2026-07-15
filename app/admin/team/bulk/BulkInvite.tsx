@@ -98,7 +98,7 @@ export default function BulkInvite() {
   return (
     <div className="space-y-6">
       {!results && (
-        <form action={handleSubmit} className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-5">
+        <form action={handleSubmit} className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-5">
           {/* Mode tabs */}
           <div className="flex gap-1 mb-4 border-b-[1.5px] border-graphite">
             {[
@@ -206,7 +206,7 @@ export default function BulkInvite() {
       )}
 
       {results && summary && (
-        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-5">
+        <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-5">
           <h2 className="font-serif text-xl font-semibold mb-3">Done</h2>
           <div className="grid grid-cols-3 gap-3 mb-4">
             <Stat label="Successful" value={summary.ok} color="bg-good text-paper" />

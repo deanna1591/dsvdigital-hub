@@ -54,7 +54,7 @@ const STATE_LABEL: Record<DayState, string | null> = {
 export function StreakTimeline({ days }: { days: DayEntry[] }) {
   if (days.length === 0) {
     return (
-      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[3px_3px_0_#272727] p-8 text-center text-ink-soft">
+      <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-3 p-8 text-center text-ink-soft">
         <div className="text-4xl mb-3">🌱</div>
         <p className="font-serif text-lg font-semibold mb-1">Your streak starts here</p>
         <p className="text-sm">Claim today's spark, complete a bingo square, or earn from a mission to see your activity timeline appear.</p>
@@ -78,7 +78,7 @@ function DayCard({ day }: { day: DayEntry }) {
 
   return (
     <div
-      className="bg-paper border-[1.5px] border-graphite rounded-y2k pl-3 pr-4 py-3 sm:py-4 sm:pl-4 sm:pr-5 shadow-[2px_2px_0_#272727]"
+      className="bg-paper border-[1.5px] border-graphite rounded-y2k pl-3 pr-4 py-3 sm:py-4 sm:pl-4 sm:pr-5 shadow-y2k-2"
       style={{ borderLeftWidth: 6, borderLeftColor: stripeColor }}
     >
       <div className="flex items-center justify-between mb-2 gap-2">

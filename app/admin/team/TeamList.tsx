@@ -208,7 +208,7 @@ export default function TeamList({
       )}
 
       {toast && (
-        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-[3px_3px_0_#E6ABE1] font-bold text-sm">
+        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-lav-3 font-bold text-sm">
           {toast}
         </div>
       )}
@@ -220,7 +220,7 @@ export default function TeamList({
           onClick={() => !pending && setPwEmployee(null)}
         >
           <div
-            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-[4px_4px_0_#272727]"
+            className="bg-paper rounded-y2k max-w-md w-full border-[1.5px] border-graphite overflow-hidden shadow-y2k-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 pt-4 pb-3 border-b-[1.5px] border-graphite bg-cream">
@@ -319,7 +319,7 @@ export default function TeamList({
           {filtered.map((emp) => (
             <li
               key={emp.id}
-              className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[2px_2px_0_#272727] p-4 ${
+              className={`bg-paper border-[1.5px] border-graphite rounded-y2k shadow-y2k-2 p-4 ${
                 !emp.is_active ? "opacity-60" : ""
               }`}
             >
@@ -503,7 +503,7 @@ function EmployeeForm({
       <form
         action={onSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="bg-paper rounded-y2k max-w-lg w-full border-[1.5px] border-graphite overflow-hidden shadow-[4px_4px_0_#272727] max-h-[90vh] flex flex-col"
+        className="bg-paper rounded-y2k max-w-lg w-full border-[1.5px] border-graphite overflow-hidden shadow-y2k-4 max-h-[90vh] flex flex-col"
       >
         <div className="px-5 pt-4 pb-3 border-b-[1.5px] border-graphite bg-cream">
           <h3 className="font-serif text-lg font-semibold">
