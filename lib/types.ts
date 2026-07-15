@@ -14,8 +14,15 @@ export interface EmployeeBalance {
   name: string;
   role: Role;
   is_active: boolean;
+  /** Prior-year remaining points carried over from the matrix (2023-2025). */
+  carryover_total: number;
+  /** Points earned inside the portal (2026 onward). */
   earned_total: number;
+  /** Points committed to redemption orders (excludes rejected). */
   redeemed_total: number;
+  /** carryover_total + earned_total, before redemptions. */
+  credited_total: number;
+  /** Spendable now: credited_total - redeemed_total. */
   balance: number;
 }
 

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { SummaryRow } from "./page";
 
-type SortKey = "name" | "y2023" | "y2024" | "y2025" | "y2026" | "total" | "total_php";
+type SortKey = "name" | "y2023" | "y2024" | "y2025" | "y2026" | "credited" | "redeemed" | "available" | "owed_php";
 
 export default function SummaryTable({
   rows,
@@ -13,11 +13,14 @@ export default function SummaryTable({
   pointToPhp,
 }: {
   rows: SummaryRow[];
-  totals: { y2023: number; y2024: number; y2025: number; y2026: number; total: number; total_php: number };
+  totals: {
+    y2023: number; y2024: number; y2025: number; y2026: number;
+    credited: number; redeemed: number; available: number; owed_php: number;
+  };
   pointToPhp: number;
 }) {
   const [search, setSearch] = useState("");
-  const [sortKey, setSortKey] = useState<SortKey>("total");
+  const [sortKey, setSortKey] = useState<SortKey>("available");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [hideInactive, setHideInactive] = useState(true);
   const [lastUpdate, setLastUpdate] = useState<Date>(new Date());
@@ -107,7 +110,7 @@ export default function SummaryTable({
   }
 
   function downloadCSV() {
-    const header = ["Name", "2023", "2024", "2025", "2026", "Total Points", "Total PHP"];
+    const header = ["Name", "2023", "2024", "2025", "2026", "Credited", "Redeemed", "Available", "PHP Owed"];
     const lines = [header.join(",")];
     for (const r of filtered) {
       lines.push(
@@ -117,8 +120,10 @@ export default function SummaryTable({
           r.y2024,
           r.y2025,
           r.y2026,
-          r.total,
-          r.total_php,
+          r.credited,
+          r.redeemed,
+          r.available,
+          r.owed_php,
         ].join(","),
       );
     }
@@ -159,10 +164,10 @@ export default function SummaryTable({
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <StatCard label="2026 remaining" value={totals.y2026.toLocaleString()} accent="bg-bubblegum" />
-        <StatCard label="All years remaining" value={totals.total.toLocaleString()} accent="bg-lavender" />
-        <StatCard label="Total peso liability" value={`₱${totals.total_php.toLocaleString()}`} accent="bg-goldrush" />
-        <StatCard label="People" value={filtered.length.toString()} accent="bg-cotton" />
+        <StatCard label="Total credited" value={totals.credited.toLocaleString()} accent="bg-bubblegum" />
+        <StatCard label="Redeemed" value={totals.redeemed.toLocaleString()} accent="bg-cotton" />
+        <StatCard label="Still available" value={totals.available.toLocaleString()} accent="bg-lavender" />
+        <StatCard label="Peso still owed" value={`₱${totals.owed_php.toLocaleString()}`} accent="bg-goldrush" />
       </div>
 
       {/* Toolbar */}
@@ -208,18 +213,24 @@ export default function SummaryTable({
               <Th onClick={() => toggleSort("y2026")} active={sortKey === "y2026"} dir={sortDir} numeric>
                 2026
               </Th>
-              <Th onClick={() => toggleSort("total")} active={sortKey === "total"} dir={sortDir} numeric>
-                Total
+              <Th onClick={() => toggleSort("credited")} active={sortKey === "credited"} dir={sortDir} numeric>
+                Credited
               </Th>
-              <Th onClick={() => toggleSort("total_php")} active={sortKey === "total_php"} dir={sortDir} numeric>
-                PHP
+              <Th onClick={() => toggleSort("redeemed")} active={sortKey === "redeemed"} dir={sortDir} numeric>
+                Redeemed
+              </Th>
+              <Th onClick={() => toggleSort("available")} active={sortKey === "available"} dir={sortDir} numeric>
+                Available
+              </Th>
+              <Th onClick={() => toggleSort("owed_php")} active={sortKey === "owed_php"} dir={sortDir} numeric>
+                ₱ Owed
               </Th>
             </tr>
           </thead>
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-3 py-6 text-center text-ink-soft italic">
+                <td colSpan={9} className="px-3 py-6 text-center text-ink-soft italic">
                   No matches
                 </td>
               </tr>
@@ -236,11 +247,17 @@ export default function SummaryTable({
                   <Cell value={r.y2024} />
                   <Cell value={r.y2025} />
                   <Cell value={r.y2026} highlight />
+                  <td className="px-3 py-2 text-right tabular-nums">
+                    {r.credited.toLocaleString()}
+                  </td>
+                  <td className={`px-3 py-2 text-right tabular-nums ${r.redeemed > 0 ? "text-error" : "text-ink-faint"}`}>
+                    {r.redeemed > 0 ? `−${r.redeemed.toLocaleString()}` : "—"}
+                  </td>
                   <td className="px-3 py-2 text-right tabular-nums font-bold">
-                    {r.total.toLocaleString()}
+                    {r.available.toLocaleString()}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums font-bold text-bronze">
-                    ₱{r.total_php.toLocaleString()}
+                    ₱{r.owed_php.toLocaleString()}
                   </td>
                 </tr>
               ))
@@ -262,10 +279,16 @@ export default function SummaryTable({
                 {filtered.reduce((s, r) => s + r.y2026, 0).toLocaleString()}
               </td>
               <td className="px-3 py-2.5 text-right tabular-nums">
-                {filtered.reduce((s, r) => s + r.total, 0).toLocaleString()}
+                {filtered.reduce((s, r) => s + r.credited, 0).toLocaleString()}
               </td>
               <td className="px-3 py-2.5 text-right tabular-nums">
-                ₱{filtered.reduce((s, r) => s + r.total_php, 0).toLocaleString()}
+                −{filtered.reduce((s, r) => s + r.redeemed, 0).toLocaleString()}
+              </td>
+              <td className="px-3 py-2.5 text-right tabular-nums">
+                {filtered.reduce((s, r) => s + r.available, 0).toLocaleString()}
+              </td>
+              <td className="px-3 py-2.5 text-right tabular-nums">
+                ₱{filtered.reduce((s, r) => s + r.owed_php, 0).toLocaleString()}
               </td>
             </tr>
           </tfoot>
@@ -273,8 +296,9 @@ export default function SummaryTable({
       </div>
 
       <p className="text-[11px] text-ink-faint italic mt-3">
-        Computed at ₱{pointToPhp} per point. 2026 figures update in real time as employees earn points;
-        prior years are static snapshots from the matrix.
+        Credited = all points ever granted (carryover + earned). Available = credited minus
+        redemptions, and is what each person can still spend. ₱ Owed = available × ₱{pointToPhp}.
+        2026 updates in real time; prior years are carried-over snapshots from the matrix.
       </p>
     </div>
   );

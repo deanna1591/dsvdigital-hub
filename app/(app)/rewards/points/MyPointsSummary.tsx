@@ -4,18 +4,16 @@ export type YearRow = { year: number; points: number; isLive: boolean };
 
 export default function MyPointsSummary({
   years,
-  earned2026,
+  credited,
   redeemed,
   balance,
 }: {
   years: YearRow[];
-  earned2026: number;
+  credited: number;
   redeemed: number;
   balance: number;
 }) {
-  const totalPoints = years.reduce((s, y) => s + y.points, 0);
-  const totalPhp = totalPoints * POINT_TO_PHP;
-  const hasHistory = years.some((y) => !y.isLive && y.points > 0);
+  const hasCarryover = years.some((y) => !y.isLive && y.points > 0);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
@@ -34,8 +32,8 @@ export default function MyPointsSummary({
 
         <dl className="mt-4 pt-4 border-t border-line space-y-1.5 text-sm">
           <div className="flex justify-between">
-            <dt className="text-ink-soft">Earned this year</dt>
-            <dd className="font-bold tabular-nums">{earned2026.toLocaleString()} pts</dd>
+            <dt className="text-ink-soft">Total points credited</dt>
+            <dd className="font-bold tabular-nums">{credited.toLocaleString()} pts</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-ink-soft">Redeemed</dt>
@@ -44,22 +42,24 @@ export default function MyPointsSummary({
             </dd>
           </div>
           <div className="flex justify-between pt-1.5 border-t-[1.5px] border-graphite font-bold">
-            <dt>Balance</dt>
+            <dt>Available</dt>
             <dd className="font-serif text-base tabular-nums">{balance.toLocaleString()} pts</dd>
           </div>
         </dl>
 
         <p className="text-[11px] text-ink-faint italic mt-3">
-          Spend these in the Catalog. Pending orders are already deducted.
+          {hasCarryover
+            ? "Includes points carried over from previous years — they never expire. Pending orders are already deducted."
+            : "Spend these in the Catalog. Pending orders are already deducted."}
         </p>
       </div>
 
       {/* Points by year */}
       <div className="bg-paper border-[1.5px] border-graphite rounded-y2k shadow-[4px_4px_0_#E8B044] p-5 sm:p-6">
         <span className="text-[10px] tracking-[0.2em] uppercase text-ink-soft font-bold">
-          Points by year
+          Where your points came from
         </span>
-        <h2 className="font-serif text-xl font-semibold mt-0.5 mb-3">Your summary</h2>
+        <h2 className="font-serif text-xl font-semibold mt-0.5 mb-3">Points by year</h2>
 
         <table className="w-full text-sm">
           <tbody>
@@ -88,20 +88,20 @@ export default function MyPointsSummary({
           </tbody>
           <tfoot>
             <tr className="border-t-[1.5px] border-graphite font-bold">
-              <td className="pt-2.5">Total</td>
+              <td className="pt-2.5">Total credited</td>
               <td className="pt-2.5 text-right tabular-nums font-serif text-base">
-                {totalPoints.toLocaleString()} pts
+                {credited.toLocaleString()} pts
               </td>
               <td className="pt-2.5 text-right tabular-nums text-bronze font-serif text-base">
-                ₱{totalPhp.toLocaleString()}
+                ₱{(credited * POINT_TO_PHP).toLocaleString()}
               </td>
             </tr>
           </tfoot>
         </table>
 
         <p className="text-[11px] text-ink-faint italic mt-3">
-          {hasHistory
-            ? "Earlier years are carried over from the points matrix. Valued at ₱5 per point."
+          {hasCarryover
+            ? "Earlier years are carried over from the points matrix and are still yours to spend. Valued at ₱5 per point."
             : "Valued at ₱5 per point."}
         </p>
       </div>

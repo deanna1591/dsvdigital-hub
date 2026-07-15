@@ -20,7 +20,7 @@ export default function BalanceHero({ me, activeOrders }: { me: EmployeeBalance;
         </p>
       </div>
       <div className="md:border-l md:border-dashed md:border-white/30 md:pl-8 grid grid-cols-3 md:grid-cols-1 gap-4 pt-5 md:pt-0 border-t md:border-t-0 border-dashed border-white/30 relative">
-        <Stat label="Earned" value={`${me.earned_total} pts`} />
+        <Stat label="Credited" value={`${me.credited_total} pts`} />
         <Stat label="Redeemed" value={`${me.redeemed_total} pts`} />
         <Stat label="Orders" value={`${activeOrders}`} />
       </div>

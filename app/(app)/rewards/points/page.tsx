@@ -52,7 +52,7 @@ export default async function PointsPage() {
     <>
       <MyPointsSummary
         years={years}
-        earned2026={earnedLiveYear}
+        credited={me.credited_total}
         redeemed={me.redeemed_total}
         balance={me.balance}
       />
