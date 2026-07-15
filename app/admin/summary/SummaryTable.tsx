@@ -110,12 +110,13 @@ export default function SummaryTable({
   }
 
   function downloadCSV() {
-    const header = ["Name", "2023", "2024", "2025", "2026", "Credited", "Redeemed", "Available", "PHP Owed"];
+    const header = ["Name", "Role", "2023", "2024", "2025", "2026", "Credited", "Redeemed", "Available", "PHP Owed"];
     const lines = [header.join(",")];
     for (const r of filtered) {
       lines.push(
         [
           `"${r.name.replace(/"/g, '""')}"`,
+          r.role,
           r.y2023,
           r.y2024,
           r.y2025,
@@ -242,7 +243,14 @@ export default function SummaryTable({
                     !r.is_active ? "opacity-50" : ""
                   }`}
                 >
-                  <td className="px-3 py-2 font-medium">{r.name}</td>
+                  <td className="px-3 py-2 font-medium">
+                    {r.name}
+                    {r.role === "admin" && (
+                      <span className="ml-1.5 text-[9px] tracking-[0.1em] uppercase font-bold px-1.5 py-0.5 rounded-full bg-graphite text-paper align-middle">
+                        Admin
+                      </span>
+                    )}
+                  </td>
                   <Cell value={r.y2023} />
                   <Cell value={r.y2024} />
                   <Cell value={r.y2025} />

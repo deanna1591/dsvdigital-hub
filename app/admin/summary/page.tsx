@@ -9,6 +9,8 @@ export type SummaryRow = {
   id: string;
   name: string;
   is_active: boolean;
+  /** Access level only — admins are employees too and appear in this list. */
+  role: "employee" | "admin";
   y2023: number;
   y2024: number;
   y2025: number;
@@ -45,9 +47,10 @@ export default async function AdminSummaryPage() {
   const current = currentYearRes.data ?? [];
   const orders = ordersRes.data ?? [];
 
+  // Everyone on the team appears here. `role` is an access level, not an
+  // employment status — admins earn and redeem points like anyone else.
   const rows: SummaryRow[] = profiles
-    .filter((p: { role: string }) => p.role === "employee")
-    .map((p: { id: string; name: string; is_active: boolean }) => {
+    .map((p: { id: string; name: string; is_active: boolean; role: "employee" | "admin" }) => {
       const yearSum = (yr: number) =>
         historical
           .filter((h: { employee_id: string; year: number }) => h.employee_id === p.id && h.year === yr)
@@ -71,6 +74,7 @@ export default async function AdminSummaryPage() {
         id: p.id,
         name: p.name,
         is_active: p.is_active,
+        role: p.role,
         y2023,
         y2024,
         y2025,
