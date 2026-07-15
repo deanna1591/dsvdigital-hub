@@ -83,6 +83,83 @@ export async function awardPoints({
   revalidatePath("/dashboard");
 }
 
+/**
+ * Revoke a point award — for awards made by mistake.
+ *
+ * Deletes the point_activities row outright, so the employee's balance
+ * recalculates immediately via the employee_balances view. There's no
+ * "negative points" row left behind; the award simply never happened.
+ *
+ * Guard: refuses to revoke an award that a spark claim, bingo claim,
+ * slot spin, or mission submission is hanging off. Those points were
+ * earned by the employee doing something, not typed in by an admin —
+ * unpicking them would leave the claim orphaned and silently re-claimable.
+ * Reject the underlying claim instead.
+ */
+export async function revokePointActivity(
+  activityId: string,
+): Promise<{ ok: true; points: number; name: string } | { error: string }> {
+  const { error: authErr, supabase } = await requireAdmin();
+  if (authErr || !supabase) return { error: authErr || "Auth failed" };
+  if (!activityId) return { error: "Missing activity id" };
+
+  // Load it first so we can report what was removed
+  const { data: activity, error: fetchErr } = await supabase
+    .from("point_activities")
+    .select("id, points, employee_id, note")
+    .eq("id", activityId)
+    .single();
+
+  if (fetchErr || !activity) return { error: "Award not found — it may already be revoked" };
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("name")
+    .eq("id", activity.employee_id)
+    .single();
+
+  // Is anything referencing this award?
+  const [sparkRes, bingoRes, slotRes, missionRes] = await Promise.all([
+    supabase.from("daily_spark_claims").select("id", { count: "exact", head: true })
+      .eq("awarded_activity_id", activityId),
+    supabase.from("bingo_claims").select("id", { count: "exact", head: true })
+      .eq("awarded_activity_id", activityId),
+    supabase.from("slot_spins").select("id", { count: "exact", head: true })
+      .eq("awarded_activity_id", activityId),
+    supabase.from("mission_submissions").select("id", { count: "exact", head: true })
+      .eq("awarded_activity_id", activityId),
+  ]);
+
+  const linked =
+    (sparkRes.count ?? 0) + (bingoRes.count ?? 0) +
+    (slotRes.count ?? 0) + (missionRes.count ?? 0);
+
+  if (linked > 0) {
+    const source =
+      (sparkRes.count ?? 0) > 0 ? "a spark claim" :
+      (bingoRes.count ?? 0) > 0 ? "a bingo claim" :
+      (slotRes.count ?? 0) > 0 ? "a slot machine win" : "a mission submission";
+    return {
+      error: `These points came from ${source}, not a manual award. Reject that claim instead — revoking here would leave it orphaned.`,
+    };
+  }
+
+  const { error: delErr } = await supabase
+    .from("point_activities")
+    .delete()
+    .eq("id", activityId);
+
+  if (delErr) return { error: delErr.message };
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/summary");
+  revalidatePath("/dashboard");
+  revalidatePath("/today");
+  revalidatePath("/rewards/points");
+
+  return { ok: true, points: activity.points, name: profile?.name ?? "employee" };
+}
+
 export async function approveSubmission(submissionId: string, reviewNote: string): Promise<{ error?: string } | void> {
   const { error: authErr, supabase, user } = await requireAdmin();
   if (authErr || !supabase) return { error: authErr || "Auth failed" };

@@ -55,7 +55,9 @@ export async function inviteEmployee(formData: FormData): Promise<
     : null;
   const phone = String(formData.get("phone") || "").trim() || null;
   const memberSinceRaw = String(formData.get("member_since") || "").trim();
+  const birthdayRaw = String(formData.get("birthday") || "").trim();
   const memberSince = memberSinceRaw || null;
+  const birthday = birthdayRaw || null;
   const photo = formData.get("photo") as File | null;
 
   if (!email) return { error: "Email is required" };
@@ -138,6 +140,7 @@ export async function inviteEmployee(formData: FormData): Promise<
       employment_status: status,
       phone,
       member_since: memberSince,
+      birthday,
     })
     .eq("id", userId);
 
@@ -172,7 +175,9 @@ export async function updateEmployee(formData: FormData): Promise<
     : null;
   const phone = String(formData.get("phone") || "").trim() || null;
   const memberSinceRaw = String(formData.get("member_since") || "").trim();
+  const birthdayRaw = String(formData.get("birthday") || "").trim();
   const memberSince = memberSinceRaw || null;
+  const birthday = birthdayRaw || null;
   const photo = formData.get("photo") as File | null;
 
   if (!name) return { error: "Name is required" };
@@ -230,6 +235,7 @@ export async function updateEmployee(formData: FormData): Promise<
     employment_status: status,
     phone,
     member_since: memberSince,
+    birthday,
   };
   if (photoUrl !== undefined) updates.photo_url = photoUrl;
 

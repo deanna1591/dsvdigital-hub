@@ -646,6 +646,22 @@ function EmployeeForm({
               defaultValue={employee?.member_since ?? new Date().toISOString().slice(0, 10)}
               className="input"
             />
+            <p className="text-[10px] text-ink-soft mt-1">Drives their work anniversary.</p>
+          </div>
+
+          {/* Birthday */}
+          <div>
+            <label className="label" htmlFor="emp-birthday">Birthday</label>
+            <input
+              id="emp-birthday"
+              name="birthday"
+              type="date"
+              defaultValue={employee?.birthday ?? ""}
+              className="input"
+            />
+            <p className="text-[10px] text-ink-soft mt-1">
+              Only the day and month are ever shown — never the year or their age.
+            </p>
           </div>
         </div>
 

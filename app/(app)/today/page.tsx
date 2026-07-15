@@ -5,6 +5,7 @@ import { StreakTimeline } from "@/components/streak-timeline";
 import MoodQuickCheck from "@/components/mood-quick-check";
 import BalanceHero from "@/app/dashboard/components/BalanceHero";
 import SparkOfTheDay from "@/app/dashboard/components/SparkOfTheDay";
+import CelebrationsBanner from "./CelebrationsBanner";
 import type { DailySpark, DailySparkClaim } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -86,6 +87,8 @@ export default async function TodayPage({
           </span>
         </div>
       )}
+      <CelebrationsBanner />
+
       <BalanceHero me={me} activeOrders={activeOrders} />
 
       <MoodQuickCheck alreadyCheckedIn={alreadyMoodToday} />

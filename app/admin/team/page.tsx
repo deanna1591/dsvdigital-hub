@@ -13,6 +13,7 @@ export type Employee = {
   company_client: string | null;
   employment_status: string | null;
   phone: string | null;
+  birthday: string | null;
   member_since: string | null;
   is_active: boolean;
   created_at: string;
