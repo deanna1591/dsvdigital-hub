@@ -88,8 +88,10 @@ export default async function AdminSummaryPage() {
       <div className="mb-6">
         <h1 className="font-serif text-3xl font-semibold">Summary of points</h1>
         <p className="text-sm text-ink-soft mt-1">
-          Multi-year point totals per employee. Historical years (2023-2025) are loaded from
-          the matrix; 2026 is live from this portal. PHP value is calculated at ₱{POINT_TO_PHP} per point.
+          Remaining (unredeemed) points per employee, per year — mirrors the matrix
+          sheet&apos;s &ldquo;Summary of Points 2023-2026&rdquo; tab. Earlier years (2023-2025) are
+          carried-over snapshots; 2026 is live from this portal. PHP value at ₱{POINT_TO_PHP} per point
+          equals the sheet&apos;s TOTAL column.
         </p>
       </div>
 

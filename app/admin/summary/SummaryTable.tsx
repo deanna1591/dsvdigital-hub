@@ -159,9 +159,9 @@ export default function SummaryTable({
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <StatCard label="Total points 2026" value={totals.y2026.toLocaleString()} accent="bg-bubblegum" />
-        <StatCard label="Lifetime points" value={totals.total.toLocaleString()} accent="bg-lavender" />
-        <StatCard label="PHP value" value={`₱${totals.total_php.toLocaleString()}`} accent="bg-goldrush" />
+        <StatCard label="2026 remaining" value={totals.y2026.toLocaleString()} accent="bg-bubblegum" />
+        <StatCard label="All years remaining" value={totals.total.toLocaleString()} accent="bg-lavender" />
+        <StatCard label="Total peso liability" value={`₱${totals.total_php.toLocaleString()}`} accent="bg-goldrush" />
         <StatCard label="People" value={filtered.length.toString()} accent="bg-cotton" />
       </div>
 
