@@ -225,7 +225,7 @@ function SparkFields({ spark, defaultDay }: { spark?: Spark; defaultDay?: number
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label className="label" htmlFor="points">Points</label>
-          <input type="number" id="points" name="points" defaultValue={spark?.points ?? 10} className="input" min={1} />
+          <input type="number" id="points" name="points" defaultValue={spark?.points ?? 10} className="input" min={0} />
         </div>
         <div>
           <label className="label" htmlFor="proof_type">Proof type</label>

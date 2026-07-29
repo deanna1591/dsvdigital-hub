@@ -34,7 +34,7 @@ export type MissionInput = {
 function validate(input: MissionInput): string | null {
   if (!input.title.trim()) return "Title is required";
   if (!input.description.trim()) return "Description is required";
-  if (!Number.isFinite(input.points) || input.points <= 0) return "Points must be greater than 0";
+  if (!Number.isFinite(input.points) || input.points < 0) return "Points can't be negative";
   if (input.external_link && !/^https?:\/\//i.test(input.external_link.trim())) return "External link must start with http:// or https://";
   return null;
 }

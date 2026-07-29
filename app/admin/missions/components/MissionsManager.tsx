@@ -327,7 +327,7 @@ function MissionFormModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="label">Points Reward</label>
-              <input type="number" className="input" value={form.points} min={1} onChange={(e) => setForm({ ...form, points: Number(e.target.value) })} />
+              <input type="number" className="input" value={form.points} min={0} onChange={(e) => setForm({ ...form, points: Number(e.target.value) })} />
             </div>
             <div>
               <label className="label">Proof Type</label>

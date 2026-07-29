@@ -176,20 +176,25 @@ export async function approveSubmission(submissionId: string, reviewNote: string
 
   const mission = submission.mission as { title: string; points: number };
 
-  // Award points by inserting a point_activity
-  const { data: activity, error: actErr } = await supabase
-    .from("point_activities")
-    .insert({
-      employee_id: submission.employee_id,
-      category_id: "engagement",
-      points: mission.points,
-      note: `Mission: ${mission.title}`,
-      awarded_by: user!.id,
-    })
-    .select("id")
-    .single();
-
-  if (actErr || !activity) return { error: `Failed to award points: ${actErr?.message}` };
+  // Zero-point missions are approved without a point_activities row —
+  // same reasoning as sparks (the check(points > 0) constraint, and no
+  // reason to log a 0-value award). The submission is still approved.
+  let activityId: string | null = null;
+  if (mission.points > 0) {
+    const { data: activity, error: actErr } = await supabase
+      .from("point_activities")
+      .insert({
+        employee_id: submission.employee_id,
+        category_id: "engagement",
+        points: mission.points,
+        note: `Mission: ${mission.title}`,
+        awarded_by: user!.id,
+      })
+      .select("id")
+      .single();
+    if (actErr || !activity) return { error: `Failed to award points: ${actErr?.message}` };
+    activityId = activity.id;
+  }
 
   // Update submission status
   const { error: updErr } = await supabase
@@ -198,7 +203,7 @@ export async function approveSubmission(submissionId: string, reviewNote: string
       status: "approved",
       reviewed_by: user!.id,
       review_note: reviewNote.trim() || null,
-      awarded_activity_id: activity.id,
+      awarded_activity_id: activityId,
     })
     .eq("id", submissionId);
 
@@ -243,18 +248,26 @@ export async function approveSparkClaim(claimId: string, reviewNote: string): Pr
 
   const spark = claim.spark as { title: string; points: number };
 
-  const { data: activity, error: actErr } = await supabase
-    .from("point_activities")
-    .insert({
-      employee_id: claim.employee_id,
-      category_id: "engagement",
-      points: spark.points,
-      note: `Daily Spark: ${spark.title}`,
-      awarded_by: user!.id,
-    })
-    .select("id")
-    .single();
-  if (actErr || !activity) return { error: `Failed to award points: ${actErr?.message}` };
+  // Zero-point sparks are approved without a point_activities row.
+  // (point_activities has check(points > 0), and a 0-value row would be
+  // noise in the ledger anyway.) The claim is still marked approved so
+  // the employee sees it went through.
+  let activityId: string | null = null;
+  if (spark.points > 0) {
+    const { data: activity, error: actErr } = await supabase
+      .from("point_activities")
+      .insert({
+        employee_id: claim.employee_id,
+        category_id: "engagement",
+        points: spark.points,
+        note: `Daily Spark: ${spark.title}`,
+        awarded_by: user!.id,
+      })
+      .select("id")
+      .single();
+    if (actErr || !activity) return { error: `Failed to award points: ${actErr?.message}` };
+    activityId = activity.id;
+  }
 
   const { error: updErr } = await supabase
     .from("daily_spark_claims")
@@ -262,7 +275,7 @@ export async function approveSparkClaim(claimId: string, reviewNote: string): Pr
       status: "approved",
       reviewed_by: user!.id,
       review_note: reviewNote.trim() || null,
-      awarded_activity_id: activity.id,
+      awarded_activity_id: activityId,
     })
     .eq("id", claimId);
   if (updErr) return { error: updErr.message };
