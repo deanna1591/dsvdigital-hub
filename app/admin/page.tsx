@@ -44,14 +44,14 @@ export default async function AdminOperationsPage() {
     employee_name: nameMap.get(c.employee_id) || "Unknown",
     proof_url: c.proof_url, proof_text: c.proof_text, created_at: c.created_at,
     spark_title: c.spark?.title || "Spark", spark_emoji: c.spark?.emoji || "✨",
-    points: c.spark?.points || 5,
+    points: c.spark?.points ?? 5,
   }));
   const bingoEnriched = ((bingoClaimsRes.data || []) as any[]).map((c) => ({
     id: c.id, kind: "bingo" as const,
     employee_name: nameMap.get(c.employee_id) || "Unknown",
     proof_url: c.proof_url, proof_text: c.proof_text, created_at: c.created_at,
     square_label: c.square?.label || "Square", event_title: c.event?.title || "Bingo",
-    points: c.square?.points || 5,
+    points: c.square?.points ?? 5,
   }));
   const activityClaims = [...sparkEnriched, ...bingoEnriched].sort(
     (a, b) => b.created_at.localeCompare(a.created_at)

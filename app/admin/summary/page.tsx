@@ -109,6 +109,7 @@ export default async function AdminSummaryPage() {
           &ldquo;Summary of Points 2023-2026&rdquo; tab. Prior years are carried-over snapshots and
           are still spendable; 2026 is live from this portal. Redemptions draw against the combined
           pool. Peso liability is what&apos;s still owed, at ₱{POINT_TO_PHP} per point.
+          Click any name for a full point-by-point history and their redeemed items.
         </p>
       </div>
 

@@ -92,7 +92,7 @@ export default function ActivityClaimsTable({ claims }: { claims: Enriched[] }) 
                   </>
                 )}
               </Td>
-              <Td><strong>{c.points} pts</strong></Td>
+              <Td><strong>{c.points > 0 ? `${c.points} pts` : "No pts"}</strong></Td>
               <Td className="text-ink-soft">{fmtDate(c.created_at)}</Td>
               <Td className="text-right pr-5">
                 <button className="btn btn-sm" onClick={() => { setReviewing(c); setNote(""); }}>
@@ -123,14 +123,14 @@ export default function ActivityClaimsTable({ claims }: { claims: Enriched[] }) 
                       <span className="text-3xl">{reviewing.spark_emoji}</span>
                       <div>
                         <h4 className="font-serif text-base font-semibold leading-tight">{reviewing.spark_title}</h4>
-                        <p className="text-xs text-ink-soft mt-0.5">Worth {reviewing.points} pts</p>
+                        <p className="text-xs text-ink-soft mt-0.5">{reviewing.points > 0 ? `Worth ${reviewing.points} pts` : "No points"}</p>
                       </div>
                     </div>
                   </>
                 ) : (
                   <>
                     <h4 className="font-serif text-base font-semibold leading-tight">{reviewing.square_label}</h4>
-                    <p className="text-xs text-ink-soft mt-1">from {reviewing.event_title} · {reviewing.points} pts</p>
+                    <p className="text-xs text-ink-soft mt-1">from {reviewing.event_title}{reviewing.points > 0 ? ` · ${reviewing.points} pts` : ""}</p>
                   </>
                 )}
               </div>
@@ -167,7 +167,7 @@ export default function ActivityClaimsTable({ claims }: { claims: Enriched[] }) 
               <div className="flex gap-2">
                 <button className="btn btn-ghost" onClick={() => setReviewing(null)} disabled={pending}>Cancel</button>
                 <button className="btn btn-good" onClick={() => approve(reviewing)} disabled={pending}>
-                  {pending ? "Approving..." : `Approve +${reviewing.points} pts`}
+                  {pending ? "Approving..." : reviewing.points > 0 ? `Approve +${reviewing.points} pts` : "Approve"}
                 </button>
               </div>
             </div>

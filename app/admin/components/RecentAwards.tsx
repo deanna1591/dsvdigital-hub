@@ -19,7 +19,7 @@ export default function RecentAwards({ awards }: { awards: RecentAward[] }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   function handleRevoke(a: RecentAward) {
     setError(null);
@@ -39,8 +39,7 @@ export default function RecentAwards({ awards }: { awards: RecentAward[] }) {
       if ("error" in res) {
         setError(res.error);
       } else {
-        setToast(`✓ Revoked ${res.points} pts from ${res.name}`);
-        setTimeout(() => setToast(null), 3000);
+        setSuccess(`Successful — revoked ${res.points} pts from ${res.name}.`);
         router.refresh();
       }
     });
@@ -56,9 +55,12 @@ export default function RecentAwards({ awards }: { awards: RecentAward[] }) {
 
   return (
     <>
-      {toast && (
-        <div className="fixed top-4 right-4 z-[200] bg-graphite text-paper px-4 py-2 rounded-y2k shadow-lav-3 font-bold text-sm">
-          {toast}
+      {success && (
+        <div className="mb-3 p-3 bg-good/10 border-[1.5px] border-good text-good text-sm rounded-y2k font-medium flex items-start justify-between gap-3">
+          <span>✓ {success}</span>
+          <button onClick={() => setSuccess(null)} className="text-good/70 hover:text-good font-bold shrink-0" aria-label="Dismiss">
+            ✕
+          </button>
         </div>
       )}
 

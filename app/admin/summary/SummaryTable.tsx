@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { SummaryRow } from "./page";
@@ -244,7 +245,9 @@ export default function SummaryTable({
                   }`}
                 >
                   <td className="px-3 py-2 font-medium">
-                    {r.name}
+                    <Link href={`/admin/summary/${r.id}`} className="text-graphite hover:text-bronze hover:underline underline-offset-2">
+                      {r.name}
+                    </Link>
                     {r.role === "admin" && (
                       <span className="ml-1.5 text-[9px] tracking-[0.1em] uppercase font-bold px-1.5 py-0.5 rounded-full bg-graphite text-paper align-middle">
                         Admin

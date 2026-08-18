@@ -153,7 +153,7 @@ export default function SparksList({ sparks, todayDayOfYear }: { sparks: Spark[]
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-mono text-ink-soft">{spark.points}p</span>
+                <span className="text-xs font-mono text-ink-soft">{spark.points > 0 ? `${spark.points}p` : "No pts"}</span>
                 <button
                   onClick={() => handleToggle(spark)}
                   disabled={pending}
@@ -224,7 +224,7 @@ function SparkFields({ spark, defaultDay }: { spark?: Spark; defaultDay?: number
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="label" htmlFor="points">Points</label>
+          <label className="label" htmlFor="points">Points <span className="normal-case tracking-normal font-normal text-ink-faint">— set 0 for a just-for-fun spark</span></label>
           <input type="number" id="points" name="points" defaultValue={spark?.points ?? 10} className="input" min={0} />
         </div>
         <div>
