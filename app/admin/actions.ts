@@ -144,12 +144,24 @@ export async function revokePointActivity(
     };
   }
 
-  const { error: delErr } = await supabase
+  const { data: deleted, error: delErr } = await supabase
     .from("point_activities")
     .delete()
-    .eq("id", activityId);
+    .eq("id", activityId)
+    .select("id");
 
   if (delErr) return { error: delErr.message };
+
+  // Under RLS, a delete with no matching policy affects zero rows and
+  // returns no error. Verify a row actually went, so we never report a
+  // phantom success (this is what the missing DELETE policy caused).
+  if (!deleted || deleted.length === 0) {
+    return {
+      error:
+        "Couldn't remove the award — the database blocked the delete. " +
+        "Make sure migration 021 (admin delete policy) has been run.",
+    };
+  }
 
   revalidatePath("/admin");
   revalidatePath("/admin/summary");
