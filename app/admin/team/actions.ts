@@ -31,7 +31,7 @@ async function requireAdmin() {
  * link; they set a password and become an active user.
  */
 export async function inviteEmployee(formData: FormData): Promise<
-  { ok: true; userId: string } | { error: string }
+  { ok: true; userId: string; password: string } | { error: string }
 > {
   await requireAdmin();
 
@@ -72,41 +72,55 @@ export async function inviteEmployee(formData: FormData): Promise<
     }
   }
 
-  // Send invite (creates the auth.users row + triggers profile creation)
-  let inviteData: Awaited<ReturnType<typeof admin.auth.admin.inviteUserByEmail>>["data"] | null = null;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hub.dsvdigital.com";
-  const inviteRedirectTo = `${siteUrl}/auth/callback?next=/login/update-password`;
+  // Create the account directly — no email, no SMTP dependency.
+  //
+  // We used to call admin.auth.admin.inviteUserByEmail here, which sends a
+  // magic-link email through SMTP (Brevo). When SMTP is down, rate-limited,
+  // or over its daily cap, Supabase returns an error that stringifies to
+  // "{}", which is exactly the "Invite failed: {}" the admins hit. Since the
+  // team already sets passwords directly (the 🔑 Set password button), the
+  // email round-trip buys nothing — so we create the user with a starting
+  // password and hand it over, the same way setEmployeePassword does.
+  //
+  // Inserting into auth.users fires handle_new_user, which creates the
+  // profile row from user_metadata.name (same as the invite did).
+  const startingPassword = generateTempPassword();
 
-  let inviteErr: unknown = null;
+  let created: Awaited<ReturnType<typeof admin.auth.admin.createUser>>["data"] | null = null;
+  let createErr: unknown = null;
   try {
-    const res = await admin.auth.admin.inviteUserByEmail(email, {
-      data: { name },
-      redirectTo: inviteRedirectTo,
+    const res = await admin.auth.admin.createUser({
+      email,
+      password: startingPassword,
+      email_confirm: true, // no confirmation email needed
+      user_metadata: { name },
     });
-    inviteData = res.data;
-    inviteErr = res.error;
+    created = res.data;
+    createErr = res.error;
   } catch (e) {
-    inviteErr = e;
+    createErr = e;
   }
 
-  if (inviteErr || !inviteData?.user) {
-    // Log the full error to the server console for inspection — the
-    // client only sees the stringified summary.
+  if (createErr || !created?.user) {
     // eslint-disable-next-line no-console
-    console.error("[invite] failed:", inviteErr);
+    console.error("[invite] createUser failed:", createErr);
 
-    // Pull the most useful message out of whatever shape the error is.
-    const e = inviteErr as { message?: string; code?: string; status?: number; error_description?: string } | null;
-    const summary =
+    const e = createErr as { message?: string; code?: string; status?: number; error_description?: string } | null;
+    const raw =
       e?.message ||
       e?.error_description ||
       (e?.code ? `code=${e.code}` : null) ||
       (e?.status ? `HTTP ${e.status}` : null) ||
       (typeof e === "object" ? JSON.stringify(e) : String(e)) ||
       "no user returned";
-    return { error: `Invite failed: ${summary}. Check the dev server terminal for full details.` };
+
+    // The most common real cause: the email is already registered.
+    const friendly = /already.*regist|already.*exist|duplicate|email_exists/i.test(raw)
+      ? "That email is already registered. Search for the person on this page instead — they may already have an account."
+      : `Couldn't create the account: ${raw}. Check the server logs for details.`;
+    return { error: friendly };
   }
-  const userId = inviteData.user.id;
+  const userId = created.user.id;
 
   // Upload photo if provided
   let photoUrl: string | null = null;
@@ -149,7 +163,7 @@ export async function inviteEmployee(formData: FormData): Promise<
   }
 
   revalidatePath("/admin/team");
-  return { ok: true, userId };
+  return { ok: true, userId, password: startingPassword };
 }
 
 /**

@@ -48,6 +48,9 @@ export default function TeamList({
   const [toast, setToast] = useState<string | null>(null);
   const [pwEmployee, setPwEmployee] = useState<Employee | null>(null);
   const [pwResult, setPwResult] = useState<{ email: string; password: string } | null>(null);
+  // True when the reveal modal is showing a just-created account's starting
+  // password (invite flow) rather than a password set on an existing one.
+  const [justInvited, setJustInvited] = useState(false);
   const [pwCustom, setPwCustom] = useState("");
 
   const filtered = employees.filter((e) => {
@@ -75,8 +78,28 @@ export default function TeamList({
       const res = await inviteEmployee(formData);
       if ("error" in res) setError(res.error);
       else {
-        showToast(`✓ Invite sent`);
+        // Account created directly (no email). Surface the starting
+        // password through the same reveal modal used by Set password,
+        // so the admin can copy it and hand it over.
+        const email = String(formData.get("email") || "");
+        const name = String(formData.get("name") || "");
         setInviting(false);
+        setJustInvited(true);
+        setPwEmployee({
+          id: res.userId,
+          name,
+          email,
+          photo_url: null,
+          role: "employee",
+          company_client: null,
+          employment_status: null,
+          phone: null,
+          birthday: null,
+          member_since: null,
+          is_active: true,
+          created_at: new Date().toISOString(),
+        });
+        setPwResult({ email, password: res.password });
         router.refresh();
       }
     });
@@ -156,6 +179,7 @@ export default function TeamList({
     setError(null);
     setPwResult(null);
     setPwCustom("");
+    setJustInvited(false);
     setPwEmployee(emp);
   }
 
@@ -224,7 +248,9 @@ export default function TeamList({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 pt-4 pb-3 border-b-[1.5px] border-graphite bg-cream">
-              <h3 className="font-serif text-lg font-semibold">Set password — {pwEmployee.name}</h3>
+              <h3 className="font-serif text-lg font-semibold">
+                {justInvited ? `Account created — ${pwEmployee.name}` : `Set password — ${pwEmployee.name}`}
+              </h3>
             </div>
 
             <div className="px-5 py-4 space-y-4">
@@ -276,7 +302,11 @@ export default function TeamList({
               ) : (
                 <>
                   <div className="p-3 bg-good/10 border-[1.5px] border-good rounded-y2k">
-                    <p className="text-sm font-bold text-good mb-2">✓ Password set! Share these with {pwEmployee.name}:</p>
+                    <p className="text-sm font-bold text-good mb-2">
+                      {justInvited
+                        ? `✓ ${pwEmployee.name}'s account is ready! Share these so they can log in:`
+                        : `✓ Password set! Share these with ${pwEmployee.name}:`}
+                    </p>
                     <div className="space-y-2">
                       <CredentialRow label="Login URL" value="https://hub.dsvdigital.com/login" />
                       <CredentialRow label="Email" value={pwResult.email} />
@@ -511,7 +541,7 @@ function EmployeeForm({
           </h3>
           {mode === "invite" && (
             <p className="text-xs text-ink-soft mt-0.5">
-              They'll get an email with a magic link to set their password.
+              Creates their account right away and gives you a password to hand over — no email needed.
             </p>
           )}
         </div>

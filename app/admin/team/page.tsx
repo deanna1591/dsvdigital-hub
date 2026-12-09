@@ -37,8 +37,8 @@ export default async function AdminTeamPage() {
         <div>
           <h1 className="font-serif text-3xl font-semibold">Team</h1>
           <p className="text-sm text-ink-soft mt-1">
-            Invite new employees and manage existing profiles. Invitees get an
-            email with a magic link to set their password.
+            Add new employees and manage existing profiles. Adding someone creates
+            their account instantly and gives you a password to hand over.
           </p>
         </div>
         <a
